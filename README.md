@@ -28,3 +28,8 @@ Implementasi permainan klasik **Pong** di atas prosesor soft-core **RISC-V RV32I
 | Tombol `Enter` / `Spasi` | Memulai ulang pertandingan setelah layar Game Over |
 | Tombol `BTNC` (Tengah Board) | Melakukan reset sistem kembali ke menu utama |
 | Sakelar `SW0` (Board Basys 3) | Menampilkan jumlah siklus Timer 32-bit pada display 7-segment |
+
+## Tugas Tambahan Perangkat Keras (Timer 32-Bit MMIO)
+- **Modul Periferal:** `hw/periph/cycle_timer.vhd` (diverifikasi dengan testbench `hw/sim/tb_timer.vhd`).
+- **Cara Kerja:** Pencacah naik (*up-counter*) sinkron 32-bit yang berdetak pada clock sistem **100 MHz** (resolusi 10 ns per siklus) dan terhubung ke bus prosesor melalui alamat **Memory-Mapped I/O (MMIO)**.
+- **Pengukuran Performa:** Firmware mereset dan mengaktifkan pencacah tepat sebelum memanggil fungsi logika `game_update()`, kemudian membaca selisih siklus clock setelah fungsi selesai dieksekusi dan menampilkannya dalam format heksadesimal ke layar **7-segment** saat sakelar `SW0` dinaikkan (`ON`).
