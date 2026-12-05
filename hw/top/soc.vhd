@@ -11,10 +11,9 @@
 --   0x2000_0010  FRAME  (baca)  penghitung frame, naik 1 setiap vblank (60 Hz)
 --   0x2000_0014  RAND   (baca)  angka acak 16 bit (LFSR berjalan bebas)
 --   0x2000_0018  KEYEVT (baca)  event keyboard terakhir (lihat key_state.vhd)
+--   0x2000_0020  TIMER  (b/t)   penghitung siklus 32-bit (tulis untuk reset 0)
+--   0x2000_0024  TCTRL  (b/t)   bit 0 = enable timer (default 1)
 --   0x2000_0100 - 0x2000_011C  KEYS (baca) 256 bit status tombol, 8 word
---   [PENGEMBANGAN] periferal baru: gunakan alamat 0x2000_0020 ke atas
---
--- Semua pembacaan bus berlatensi 1 siklus (seperti BRAM).
 -- =============================================================================
 library ieee;
 use ieee.std_logic_1164.all;
@@ -51,7 +50,7 @@ architecture rtl of soc is
 
   -- dekoder alamat
   signal sel_main, sel_fb, sel_io : std_logic;
-  signal rsel : std_logic_vector(1 downto 0) := "00";   -- sumber data baca (tertunda 1 siklus)
+  signal rsel : std_logic_vector(1 downto 0) := "00";
   signal main_we, fb_we : std_logic_vector(3 downto 0);
   signal main_dout, fb_dout : std_logic_vector(31 downto 0);
   signal io_dout : std_logic_vector(31 downto 0) := (others => '0');
@@ -67,6 +66,11 @@ architecture rtl of soc is
   signal kvalid : std_logic;
   signal keys : std_logic_vector(255 downto 0);
   signal kevt : std_logic_vector(31 downto 0);
+
+  -- periferal timer 32-bit
+  signal timer_cnt : std_logic_vector(31 downto 0);
+  signal timer_en  : std_logic := '1';
+  signal timer_clr : std_logic := '0';
 begin
 
   -- ---------------------------------------------------------------------------
@@ -110,13 +114,17 @@ begin
   process (clk)
   begin
     if rising_edge(clk) then
+      timer_clr <= '0';
       if rst = '1' then
-        led_reg <= (others => '0');
-        seg_reg <= (others => '0');
+        led_reg  <= (others => '0');
+        seg_reg  <= (others => '0');
+        timer_en <= '1';
       elsif sel_io = '1' and d_we /= "0000" then
         case d_addr(11 downto 2) is
-          when "0000000010" => led_reg <= d_wdata(15 downto 0);   -- 0x008
-          when "0000000011" => seg_reg <= d_wdata(15 downto 0);   -- 0x00C
+          when "0000000010" => led_reg   <= d_wdata(15 downto 0);   -- 0x008
+          when "0000000011" => seg_reg   <= d_wdata(15 downto 0);   -- 0x00C
+          when "0000001000" => timer_clr <= '1';                    -- 0x020 (reset timer)
+          when "0000001001" => timer_en  <= d_wdata(0);             -- 0x024 (enable timer)
           when others => null;
         end case;
       end if;
@@ -141,10 +149,11 @@ begin
           when "000100" => io_dout <= std_logic_vector(frame_cnt);    -- 0x010
           when "000101" => io_dout(15 downto 0) <= lfsr;              -- 0x014
           when "000110" => io_dout <= kevt;                           -- 0x018
+          when "001000" => io_dout <= timer_cnt;                      -- 0x020 (TIMER 32-bit)
+          when "001001" => io_dout(0) <= timer_en;                    -- 0x024 (TCTRL)
           when others   => null;
         end case;
       end if;
-      -- catat sumber data untuk siklus berikutnya
       if sel_fb = '1' then rsel <= "01";
       elsif sel_io = '1' then rsel <= "10";
       else rsel <= "00"; end if;
@@ -157,7 +166,7 @@ begin
                main_dout when others;
 
   -- ---------------------------------------------------------------------------
-  -- Penghitung frame & LFSR (Galois, x^16 + x^14 + x^13 + x^11 + 1)
+  -- Penghitung frame & LFSR
   -- ---------------------------------------------------------------------------
   process (clk)
   begin
@@ -191,6 +200,10 @@ begin
   u_keys : entity work.key_state
     port map (clk => clk, rst => rst, code => kcode, valid => kvalid,
               keys => keys, last_evt => kevt);
+
+  u_timer : entity work.cycle_timer
+    port map (clk => clk, rst => rst, en => timer_en,
+              clr => timer_clr, count => timer_cnt);
 
   led      <= led_reg;
   seg7_val <= seg_reg;

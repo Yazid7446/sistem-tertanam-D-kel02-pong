@@ -22,6 +22,7 @@ volatile uint8_t *const hal_fb = fb_buf;
 static SDL_Window   *win;
 static SDL_Renderer *ren;
 static SDL_Texture  *tex;
+static uint64_t timer_base_pc;
 static uint32_t frames, max_frames, next_tick;
 static uint16_t seg7_val;
 static uint32_t last_evt;
@@ -106,6 +107,7 @@ void hal_init(void)
     max_frames = mf ? (uint32_t)atoi(mf) : 0;
     srand((unsigned)SDL_GetTicks() ^ 0x5EED);
     next_tick = SDL_GetTicks();
+    timer_base_pc = SDL_GetPerformanceCounter();
 }
 
 static void present(void)
@@ -173,3 +175,15 @@ void seg7_hex(uint16_t v)
 }
 
 void led_set(uint16_t v) { (void)v; }
+uint32_t timer_cycles(void)
+{
+    uint64_t now = SDL_GetPerformanceCounter();
+    uint64_t freq = SDL_GetPerformanceFrequency();
+    if (freq == 0) return 0;
+    return (uint32_t)(((now - timer_base_pc) * 25000000ull) / freq);
+}
+
+void timer_reset(void)
+{
+    timer_base_pc = SDL_GetPerformanceCounter();
+}

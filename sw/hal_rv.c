@@ -16,6 +16,7 @@
 #define REG_FRAME  IO(0x010)
 #define REG_RAND   IO(0x014)
 #define REG_KEYEVT IO(0x018)
+#define REG_TIMER  IO(0x020)
 #define REG_KEYS(i) IO(0x100 + 4 * (i))
 
 volatile uint8_t *const hal_fb = (volatile uint8_t *)FB_BASE;
@@ -59,3 +60,5 @@ uint32_t key_last_event(void) { return REG_KEYEVT; }
 uint16_t sw_read(void)        { return (uint16_t)(REG_SW & 0x7FFF); }
 void     seg7_hex(uint16_t v) { REG_SEG7 = v; }
 void     led_set(uint16_t v)  { REG_LED = v; }
+uint32_t timer_cycles(void) { return REG_TIMER; }
+void     timer_reset(void)  { REG_TIMER = 0; }

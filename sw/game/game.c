@@ -53,6 +53,8 @@ typedef struct {
     int serve_dir;          /* 1 = ke kanan, -1 = ke kiri */
     int need_clear;         /* 1 = gambar ulang layar penuh saat ganti state */
     int score_dirty;        /* 1 = perbarui angka skor di HUD & 7-segment */
+    uint32_t upd_cycles;     /* siklus terakhir game_update() */
+    uint32_t upd_max_cycles; /* siklus maksimum game_update() */
 } game_t;
 
 static void reset_ball(game_t *g) {
@@ -397,10 +399,20 @@ int main(void) {
     game_t g;
     hal_init();
     game_init(&g);
+    g.upd_cycles = 0;
+    g.upd_max_cycles = 0;
     for (;;) {
+        uint32_t t0, dt;
         wait_vsync();
         game_input(&g);
+        t0 = timer_cycles();
         game_update(&g);
+        dt = timer_cycles() - t0;
+        g.upd_cycles = dt;
+        if (dt > g.upd_max_cycles) g.upd_max_cycles = dt;
+        if (sw_read() & 0x0001) {
+            seg7_hex((uint16_t)(dt & 0xFFFFu));
+        }
         game_draw(&g);
     }
 }
