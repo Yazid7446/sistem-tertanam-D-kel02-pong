@@ -10,3 +10,21 @@ Implementasi permainan klasik **Pong** di atas prosesor soft-core **RISC-V RV32I
 | 3 | Farih Dwi Azar Arrahman | 25090620046 | Penyunting Video Demonstrasi & Dokumentasi Arsitektur |
 | 4 | Olsa Ananda Raymuna | 25090620051 | Pengisi Narasi Video & Analisis Komparasi ISA |
 | 5 | Fakhri Riski Fadhillah | 25090620048 | Koordinator Presentasi & Dokumentasi Pengujian |
+
+## Fitur yang Selesai
+- **Mode 1 Pemain (1P vs AI):** Pemain mengendalikan raket kiri melawan lawan komputer (AI) otomatis pada raket kanan.
+- **Mode 2 Pemain (2P):** Pertandingan dua pemain secara langsung pada satu layar monitor VGA (640x480 @ 60 Hz).
+- **Sistem Skor & Kondisi Menang:** Skor diperbarui secara real-time; pemain pertama yang mencapai **7 poin** memenangkan pertandingan (layar Game Over).
+- **Fitur Jeda (Pause) & Reset:** Permainan dapat dijeda sementara tanpa mereset posisi bola maupun skor, serta dapat diulang kembali setelah Game Over.
+- **Profiling Siklus Perangkat Keras:** Sakelar `SW0` pada Basys 3 menampilkan jumlah siklus clock fungsi `game_update()` ke layar 7-segment.
+
+## Kontrol Keyboard & Board Basys 3
+| Input | Fungsi |
+| :--- | :--- |
+| Tombol `1` / `2` atau `W` / `S` (Menu) | Memilih mode 1 Player (vs AI) atau 2 Player |
+| Tombol `W` / `S` (Keyboard) | Menggerakkan raket Player 1 (kiri) ke atas dan ke bawah |
+| Panah Atas / Bawah atau `BTNU` / `BTND` | Menggerakkan raket Player 2 (kanan) ke atas dan ke bawah (mode 2P) |
+| Tombol `P` (Keyboard) | Menjeda (`Pause`) dan melanjutkan permainan |
+| Tombol `Enter` / `Spasi` | Memulai ulang pertandingan setelah layar Game Over |
+| Tombol `BTNC` (Tengah Board) | Melakukan reset sistem kembali ke menu utama |
+| Sakelar `SW0` (Board Basys 3) | Menampilkan jumlah siklus Timer 32-bit pada display 7-segment |
