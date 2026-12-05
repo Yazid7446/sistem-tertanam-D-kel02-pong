@@ -9,4 +9,4 @@ Implementasi permainan klasik **Pong** di atas prosesor soft-core **RISC-V RV32I
 | 2 | Nivedita Vega Putri Suyudianto | 25090620054 | Koordinator Laporan Akhir & Dokumentasi Spesifikasi |
 | 3 | Farih Dwi Azar Arrahman | 25090620046 | Penyunting Video Demonstrasi & Dokumentasi Arsitektur |
 | 4 | Olsa Ananda Raymuna | 25090620051 | Pengisi Narasi Video & Analisis Komparasi ISA |
-| 5 | Fakhri Riski Fadhillah | 2590620048 | Koordinator Presentasi & Dokumentasi Pengujian |
+| 5 | Fakhri Riski Fadhillah | 25090620048 | Koordinator Presentasi & Dokumentasi Pengujian |
