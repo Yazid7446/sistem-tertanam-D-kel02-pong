@@ -33,3 +33,11 @@ Implementasi permainan klasik **Pong** di atas prosesor soft-core **RISC-V RV32I
 - **Modul Periferal:** `hw/periph/cycle_timer.vhd` (diverifikasi dengan testbench `hw/sim/tb_timer.vhd`).
 - **Cara Kerja:** Pencacah naik (*up-counter*) sinkron 32-bit yang berdetak pada clock sistem **100 MHz** (resolusi 10 ns per siklus) dan terhubung ke bus prosesor melalui alamat **Memory-Mapped I/O (MMIO)**.
 - **Pengukuran Performa:** Firmware mereset dan mengaktifkan pencacah tepat sebelum memanggil fungsi logika `game_update()`, kemudian membaca selisih siklus clock setelah fungsi selesai dieksekusi dan menampilkannya dalam format heksadesimal ke layar **7-segment** saat sakelar `SW0` dinaikkan (`ON`).
+
+## Cara Build Firmware & Bitstream
+1. **Kompilasi Firmware (MSYS2 UCRT64):** Buka terminal pada direktori utama proyek dan jalankan perintah `make` menggunakan toolchain `riscv-none-elf-gcc` (`-march=rv32i -mabi=ilp32`) untuk mengompilasi kode di folder `sw/` dan memperbarui `hw/mem/program_init.vhd`.
+2. **Sintesis & Bitstream (AMD Vivado):** Buka proyek Vivado untuk sumber RTL di folder `hw/`, lalu jalankan **Run Synthesis**, **Run Implementation**, dan **Generate Bitstream** hingga menghasilkan berkas `release/rv32_game.bit`.
+3. **Pemrograman Board:** Hubungkan **Digilent Basys 3** ke PC, monitor VGA, dan keyboard USB, lalu programkan `release/rv32_game.bit` melalui **Hardware Manager**.
+
+## Video Demonstrasi
+- **YouTube:** [Tempelkan Link Video YouTube Kelompok 02 di Sini]
