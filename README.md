@@ -2,7 +2,7 @@
 
 Implementasi permainan klasik **Pong** di atas prosesor soft-core **RISC-V RV32I** pada papan FPGA **Digilent Basys 3**, dilengkapi periferal **Timer 32-bit** berbasis Memory-Mapped I/O (MMIO) untuk pengukuran siklus eksekusi CPU secara real-time.
 
-## Anggota Kelompok 02 (Sistem Tertanam D)
+## Anggota Kelompok 05 (Sistem Tertanam D)
 | No | Nama Lengkap | NIM | Peran |
 | :-: | :--- | :--- | :--- |
 | 1 | Yazid Rizki Nafik | 25090620047 | Ketua Kelompok & Pengembang Utama Sistem (RTL & Firmware) |
