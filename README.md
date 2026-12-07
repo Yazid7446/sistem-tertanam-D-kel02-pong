@@ -40,4 +40,4 @@ Implementasi permainan klasik **Pong** di atas prosesor soft-core **RISC-V RV32I
 3. **Pemrograman Board:** Hubungkan **Digilent Basys 3** ke PC, monitor VGA, dan keyboard USB, lalu programkan `release/rv32_game.bit` melalui **Hardware Manager**.
 
 ## Video Demonstrasi
-- **YouTube:** [Tempelkan Link Video YouTube Kelompok 02 di Sini]
+- **YouTube:** https://youtu.be/9hCJLkulTD4 
